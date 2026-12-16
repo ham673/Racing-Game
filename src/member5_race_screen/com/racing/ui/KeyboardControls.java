@@ -45,6 +45,31 @@ public class KeyboardControls {
                 e.consume();
             }
         };
+        void attach() {
+        scene.addEventFilter(KeyEvent.KEY_PRESSED, keyPressedFilter);
+        scene.addEventFilter(KeyEvent.KEY_RELEASED, keyReleasedFilter);
+        window = scene.getWindow();
+        if (window != null) {
+            window.focusedProperty().addListener(focusListener);
+        }
+    }
 
+    void detach() {
+        scene.removeEventFilter(KeyEvent.KEY_PRESSED, keyPressedFilter);
+        scene.removeEventFilter(KeyEvent.KEY_RELEASED, keyReleasedFilter);
+        if (window != null) {
+            window.focusedProperty().removeListener(focusListener);
+        }
+    }
+
+    void applyTo(List<Player> players) {
+        players.get(0).getInput().set(
+                pressed.contains(KeyCode.W), pressed.contains(KeyCode.S),
+                pressed.contains(KeyCode.A), pressed.contains(KeyCode.D));
+        players.get(1).getInput().set(
+                pressed.contains(KeyCode.UP), pressed.contains(KeyCode.DOWN),
+                pressed.contains(KeyCode.LEFT), pressed.contains(KeyCode.RIGHT));
+    
+    }
     }
 }
